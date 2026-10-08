@@ -143,6 +143,13 @@ html.ar .pcard-name{font-family:'Cairo',sans-serif;font-weight:800;}
 .pcard-links{display:flex;gap:9px;margin-top:16px;}
 .plink{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--indigo);padding:7px 14px;border:1px solid var(--border2);border-radius:9px;background:var(--indigo-soft);transition:all 0.2s;}
 .plink:hover{background:var(--indigo-glow);}
+.pcard-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 16px;}
+.pstat{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;}
+.pstat-n{display:block;font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--text);direction:ltr;unicode-bidi:isolate;}
+html.ar .pstat-n{text-align:right;}
+.pstat-l{display:block;font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:2px;}
+@media(max-width:600px){.pcard-stats{grid-template-columns:repeat(2,1fr);}}
+.exp-card + .exp-card{margin-top:18px;}
 .plink .dot{width:6px;height:6px;border-radius:50%;background:#34D399;box-shadow:0 0 6px #34D399;}
 
 /* ===== EXPERIENCE ===== */
@@ -276,7 +283,7 @@ footer{text-align:center;padding:40px;color:var(--faint);font-size:13px;border-t
       <span class="hero-role" data-i18n="hero.role">Full-Stack Developer</span>
       <span class="hero-loc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="hero.loc">Syria</span></span>
     </div>
-    <p class="hero-bio" data-i18n="hero.bio">I'm a full-stack developer with 3+ years of experience building production-grade web and mobile applications with Laravel and Flutter. I've contributed to enterprise healthcare platforms for King Faisal Specialist Hospital in Saudi Arabia, and graduated from the University of Aleppo with a 95/100 project. I focus on clean architecture, solid API design, and software that performs under real-world load.</p>
+    <p class="hero-bio" data-i18n="hero.bio">I'm a full-stack developer with 3+ years of experience building production web and mobile applications with Laravel, Flutter and Vue/Nuxt. I'm the founder of Autoduc, a bilingual car-parts platform where one Laravel API serves Nuxt, Vue and Flutter clients, backed by 1,300+ automated tests. I've also contributed to enterprise healthcare training platforms for King Faisal Specialist Hospital in Saudi Arabia, and graduated from the University of Aleppo with a 95/100 project. I focus on clean architecture, secure API design and well-tested software.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="#projects" data-i18n="hero.cta1">View My Work</a>
       <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta2">Get In Touch</a>
@@ -298,6 +305,28 @@ footer{text-align:center;padding:40px;color:var(--faint);font-size:13px;border-t
     <div class="proj-grid">
 
       <div class="pcard wide reveal">
+        <div class="pcard-banner" style="background:linear-gradient(135deg,#3A1410,#6B2414,#22100C);">
+          <div class="pcard-logo">AUTODUC</div>
+          <span class="status-pill status-dev"><span data-i18n="status.pre">Pre-launch</span></span>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-meta">
+            <span class="pcard-cat" data-i18n="p0.cat">E-commerce / Automotive · Founder</span>
+            <span class="pcard-year">📅 2026</span>
+          </div>
+          <div class="pcard-name">Autoduc</div>
+          <div class="pcard-desc" data-i18n="p0.desc">Bilingual (Arabic/English) car-parts e-commerce platform for the Syrian market, built end-to-end as founder. One Laravel 11 API serves a server-rendered Nuxt 3 storefront, a Vue 3 admin panel and a Flutter app. A vehicle-fitment engine (47 makes · 198 models · 266 vehicle types) answers "does it fit my car?", alongside 4-tier part-number search, phone-OTP sign-up, OAuth2 scopes, order tracking and a support chatbot with WhatsApp handoff.</div>
+          <div class="pcard-stats">
+            <div class="pstat"><span class="pstat-n">40+</span><span class="pstat-l" data-i18n="p0.s1">API endpoints</span></div>
+            <div class="pstat"><span class="pstat-n">1,300+</span><span class="pstat-l" data-i18n="p0.s2">automated tests</span></div>
+            <div class="pstat"><span class="pstat-n">3</span><span class="pstat-l" data-i18n="p0.s3">clients on one API</span></div>
+            <div class="pstat"><span class="pstat-n">−75%</span><span class="pstat-l" data-i18n="p0.s4">home-page API round trips</span></div>
+          </div>
+          <div class="pcard-tags"><span class="ptag">Laravel 11</span><span class="ptag">Passport</span><span class="ptag">MySQL</span><span class="ptag">Nuxt 3</span><span class="ptag">TypeScript</span><span class="ptag">Vue 3</span><span class="ptag">Flutter</span><span class="ptag">BLoC</span><span class="ptag">PHPUnit</span></div>
+        </div>
+      </div>
+
+      <div class="pcard wide reveal">
         <div class="pcard-banner" style="background:linear-gradient(135deg,#1A2A52,#243B6E,#15203C);">
           <div class="pcard-logo">KFSHRC</div>
           <span class="status-pill status-live"><span data-i18n="status.live3">3 Live Platforms</span></span>
@@ -305,7 +334,7 @@ footer{text-align:center;padding:40px;color:var(--faint);font-size:13px;border-t
         <div class="pcard-body">
           <div class="pcard-meta">
             <span class="pcard-cat" data-i18n="p1.cat">Healthcare / Enterprise</span>
-            <span class="pcard-year">📅 2022 — 2026</span>
+            <span class="pcard-year">📅 2023 — 2026</span>
           </div>
           <div class="pcard-name" data-i18n="p1.name">KFSHRC Training Platforms</div>
           <div class="pcard-desc" data-i18n="p1.desc">Three production-grade educational platforms (JAAP, ETP, SAAP) for King Faisal Specialist Hospital — one of the Gulf's leading medical institutions. Laravel backend, Flutter mobile clients, Moyasar payments, and full Arabic/RTL support.</div>
@@ -313,6 +342,7 @@ footer{text-align:center;padding:40px;color:var(--faint);font-size:13px;border-t
           <div class="pcard-links">
             <a class="plink" href="https://lib.kfshrc.edu.sa" target="_blank"><span class="dot"></span>JAAP</a>
             <a class="plink" href="https://lstc.kfshrc.edu.sa" target="_blank"><span class="dot"></span>ETP</a>
+            <a class="plink" href="https://tdp.kfshrc.edu.sa" target="_blank"><span class="dot"></span>TDP</a>
           </div>
         </div>
       </div>
@@ -394,8 +424,17 @@ footer{text-align:center;padding:40px;color:var(--faint);font-size:13px;border-t
     <div class="sec-sub" data-i18n="exp.sub">Where I've spent my time building</div>
     <div class="exp-card reveal">
       <div class="exp-top">
+        <div class="exp-role" data-i18n="exp2.role">Founder &amp; Full-Stack Developer</div>
+        <div class="exp-period" data-i18n="exp2.period">2026 — Present</div>
+      </div>
+      <div class="exp-company" data-i18n="exp2.company">Autoduc — Car-Parts E-Commerce Platform, Aleppo, Syria (pre-launch)</div>
+      <div class="exp-desc" data-i18n="exp2.desc">Designed and built the whole platform solo: a Laravel 11 REST API (40+ endpoints, OAuth2 with Passport scopes, phone-OTP sign-up, guest carts merged on login, city-based delivery pricing, cash-on-delivery checkout, 4-stage order tracking) serving Nuxt 3, Vue 3 and Flutter clients. Led a full security audit (privilege escalation, mass assignment, CSRF, IDOR, rate limits, token revocation) backed by 665 PHPUnit feature tests. Rebuilt the Flutter app on Clean Architecture with BLoC/Cubit (17 feature modules, 675 unit and widget tests) and cut home-page API round trips by 75%.</div>
+      <div class="exp-tags"><span class="ptag">Laravel 11</span><span class="ptag">Passport</span><span class="ptag">MySQL</span><span class="ptag">Nuxt 3</span><span class="ptag">Vue 3</span><span class="ptag">TypeScript</span><span class="ptag">Flutter</span><span class="ptag">BLoC/Cubit</span><span class="ptag">PHPUnit</span><span class="ptag">Security Audit</span></div>
+    </div>
+    <div class="exp-card reveal">
+      <div class="exp-top">
         <div class="exp-role" data-i18n="exp.role">Full-Stack Developer</div>
-        <div class="exp-period">2022 — 2026</div>
+        <div class="exp-period">2023 — 2026</div>
       </div>
       <div class="exp-company">KFSHRC — King Faisal Specialist Hospital & Research Centre, KSA</div>
       <div class="exp-desc" data-i18n="exp.desc">Contributed to three enterprise training platforms (JAAP, ETP, SAAP) across the full stack. Built Laravel backend modules and REST APIs secured with Sanctum, integrated the Moyasar payment gateway, and developed Flutter mobile clients with Bloc state management. Implemented full Arabic/RTL localization, 360° panoramic viewing, IIS/Linux server troubleshooting, and comprehensive API testing.</div>
@@ -417,11 +456,11 @@ footer{text-align:center;padding:40px;color:var(--faint);font-size:13px;border-t
       </div>
       <div class="svc-card reveal">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div>
-        <div><div class="svc-name" data-i18n="svc2.name">REST API Design</div><div class="svc-desc" data-i18n="svc2.desc">Clean, well-documented, and secure APIs using Laravel Sanctum for mobile and web clients.</div></div>
+        <div><div class="svc-name" data-i18n="svc2.name">REST API Design</div><div class="svc-desc" data-i18n="svc2.desc">Clean, well-documented, and secure APIs using Laravel Sanctum and Passport (OAuth2 scopes) for mobile and web clients.</div></div>
       </div>
       <div class="svc-card reveal">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg></div>
-        <div><div class="svc-name" data-i18n="svc3.name">Flutter Mobile Apps</div><div class="svc-desc" data-i18n="svc3.desc">Cross-platform mobile apps with Bloc state management, RTL support, and smooth native performance.</div></div>
+        <div><div class="svc-name" data-i18n="svc3.name">Flutter Mobile Apps</div><div class="svc-desc" data-i18n="svc3.desc">Cross-platform mobile apps built on Clean Architecture with BLoC/Cubit, RTL support, and unit & widget tests.</div></div>
       </div>
       <div class="svc-card reveal">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
@@ -451,19 +490,30 @@ footer{text-align:center;padding:40px;color:var(--faint);font-size:13px;border-t
         <div class="skill-line"><span class="skill-nm">Laravel / PHP</span><div class="skill-track"><div class="skill-prog" data-w="95"></div></div></div>
         <div class="skill-line"><span class="skill-nm">MySQL</span><div class="skill-track"><div class="skill-prog" data-w="90"></div></div></div>
         <div class="skill-line"><span class="skill-nm">REST API</span><div class="skill-track"><div class="skill-prog" data-w="93"></div></div></div>
+        <div class="skill-line"><span class="skill-nm">Passport / OAuth2</span><div class="skill-track"><div class="skill-prog" data-w="85"></div></div></div>
         <div class="skill-line"><span class="skill-nm">WebSockets</span><div class="skill-track"><div class="skill-prog" data-w="80"></div></div></div>
       </div>
       <div class="skill-box reveal">
         <div class="skill-box-title">📱 <span data-i18n="sk2">Mobile</span></div>
         <div class="skill-line"><span class="skill-nm">Flutter / Dart</span><div class="skill-track"><div class="skill-prog" data-w="90"></div></div></div>
-        <div class="skill-line"><span class="skill-nm">Bloc</span><div class="skill-track"><div class="skill-prog" data-w="85"></div></div></div>
+        <div class="skill-line"><span class="skill-nm">BLoC / Cubit</span><div class="skill-track"><div class="skill-prog" data-w="88"></div></div></div>
+        <div class="skill-line"><span class="skill-nm">Clean Architecture</span><div class="skill-track"><div class="skill-prog" data-w="85"></div></div></div>
         <div class="skill-line"><span class="skill-nm">RTL/LTR UI</span><div class="skill-track"><div class="skill-prog" data-w="92"></div></div></div>
       </div>
       <div class="skill-box reveal">
         <div class="skill-box-title">🖥️ <span data-i18n="sk3">Frontend</span></div>
+        <div class="skill-line"><span class="skill-nm">Vue 3 / Nuxt 3</span><div class="skill-track"><div class="skill-prog" data-w="85"></div></div></div>
+        <div class="skill-line"><span class="skill-nm">TypeScript</span><div class="skill-track"><div class="skill-prog" data-w="75"></div></div></div>
         <div class="skill-line"><span class="skill-nm">React 18</span><div class="skill-track"><div class="skill-prog" data-w="75"></div></div></div>
         <div class="skill-line"><span class="skill-nm">HTML/CSS/JS</span><div class="skill-track"><div class="skill-prog" data-w="85"></div></div></div>
         <div class="skill-line"><span class="skill-nm">Blade</span><div class="skill-track"><div class="skill-prog" data-w="90"></div></div></div>
+      </div>
+      <div class="skill-box reveal">
+        <div class="skill-box-title">🧪 <span data-i18n="sk5">Testing &amp; Security</span></div>
+        <div class="skill-line"><span class="skill-nm">PHPUnit</span><div class="skill-track"><div class="skill-prog" data-w="88"></div></div></div>
+        <div class="skill-line"><span class="skill-nm">Flutter Tests</span><div class="skill-track"><div class="skill-prog" data-w="85"></div></div></div>
+        <div class="skill-line"><span class="skill-nm">Security (IDOR / CSRF)</span><div class="skill-track"><div class="skill-prog" data-w="82"></div></div></div>
+        <div class="skill-line"><span class="skill-nm">Postman / Bruno</span><div class="skill-track"><div class="skill-prog" data-w="88"></div></div></div>
       </div>
       <div class="skill-box reveal">
         <div class="skill-box-title">🛠️ <span data-i18n="sk4">Tools</span></div>
@@ -508,10 +558,22 @@ footer{text-align:center;padding:40px;color:var(--faint);font-size:13px;border-t
 <script>
 const T={
  en:{
+  'status.pre':'Pre-launch',
+  'p0.cat':'E-commerce / Automotive · Founder',
+  'p0.desc':'Bilingual (Arabic/English) car-parts e-commerce platform for the Syrian market, built end-to-end as founder. One Laravel 11 API serves a server-rendered Nuxt 3 storefront, a Vue 3 admin panel and a Flutter app. A vehicle-fitment engine (47 makes · 198 models · 266 vehicle types) answers "does it fit my car?", alongside 4-tier part-number search, phone-OTP sign-up, OAuth2 scopes, order tracking and a support chatbot with WhatsApp handoff.',
+  'p0.s1':'API endpoints',
+  'p0.s2':'automated tests',
+  'p0.s3':'clients on one API',
+  'p0.s4':'home-page API round trips',
+  'exp2.role':'Founder & Full-Stack Developer',
+  'exp2.period':'2026 — Present',
+  'exp2.company':'Autoduc — Car-Parts E-Commerce Platform, Aleppo, Syria (pre-launch)',
+  'exp2.desc':'Designed and built the whole platform solo: a Laravel 11 REST API (40+ endpoints, OAuth2 with Passport scopes, phone-OTP sign-up, guest carts merged on login, city-based delivery pricing, cash-on-delivery checkout, 4-stage order tracking) serving Nuxt 3, Vue 3 and Flutter clients. Led a full security audit (privilege escalation, mass assignment, CSRF, IDOR, rate limits, token revocation) backed by 665 PHPUnit feature tests. Rebuilt the Flutter app on Clean Architecture with BLoC/Cubit (17 feature modules, 675 unit and widget tests) and cut home-page API round trips by 75%.',
+  'sk5':'Testing & Security',
   'sb.role':'Full-Stack Developer','sb.social':'SOCIAL',
   'nav.home':'Homepage','nav.projects':'Projects','nav.experience':'Experience','nav.services':'Services','nav.skills':'Skills','nav.contact':'Contact',
   'hero.greet':"Hello! I'm Mohammed Barghoud",'hero.role':'Full-Stack Developer','hero.loc':'Syria',
-  'hero.bio':"I'm a full-stack developer with 3+ years of experience building production-grade web and mobile applications with Laravel and Flutter. I've contributed to enterprise healthcare platforms for King Faisal Specialist Hospital in Saudi Arabia, and graduated from the University of Aleppo with a 95/100 project. I focus on clean architecture, solid API design, and software that performs under real-world load.",
+  'hero.bio':"I'm a full-stack developer with 3+ years of experience building production web and mobile applications with Laravel, Flutter and Vue/Nuxt. I'm the founder of Autoduc, a bilingual car-parts platform where one Laravel API serves Nuxt, Vue and Flutter clients, backed by 1,300+ automated tests. I've also contributed to enterprise healthcare training platforms for King Faisal Specialist Hospital in Saudi Arabia, and graduated from the University of Aleppo with a 95/100 project. I focus on clean architecture, secure API design and well-tested software.",
   'hero.cta1':'View My Work','hero.cta2':'Get In Touch',
   'proj.title':'Featured Projects','proj.sub':"Some of my recent work that I'm proud of",
   'status.live3':'3 Live Platforms','status.grad':'🏆 95/100','status.dev':'In Development','status.fin':'Finished',
@@ -525,8 +587,8 @@ const T={
   'exp.desc':'Contributed to three enterprise training platforms (JAAP, ETP, SAAP) across the full stack. Built Laravel backend modules and REST APIs secured with Sanctum, integrated the Moyasar payment gateway, and developed Flutter mobile clients with Bloc state management. Implemented full Arabic/RTL localization, 360° panoramic viewing, IIS/Linux server troubleshooting, and comprehensive API testing.',
   'svc.title':'Services','svc.sub':'How I can help your team or product',
   'svc1.name':'Backend Development','svc1.desc':'Robust, scalable Laravel applications with clean architecture and well-structured database design.',
-  'svc2.name':'REST API Design','svc2.desc':'Clean, well-documented, and secure APIs using Laravel Sanctum for mobile and web clients.',
-  'svc3.name':'Flutter Mobile Apps','svc3.desc':'Cross-platform mobile apps with Bloc state management, RTL support, and smooth native performance.',
+  'svc2.name':'REST API Design','svc2.desc':'Clean, well-documented, and secure APIs using Laravel Sanctum and Passport (OAuth2 scopes) for mobile and web clients.',
+  'svc3.name':'Flutter Mobile Apps','svc3.desc':'Cross-platform mobile apps built on Clean Architecture with BLoC/Cubit, RTL support, and unit & widget tests.',
   'svc4.name':'Database Architecture','svc4.desc':'Efficient schema design, query optimization, and data integrity with MySQL and Eloquent ORM.',
   'svc5.name':'Real-Time Features','svc5.desc':'Live chat, notifications, and real-time updates using Laravel Reverb and WebSockets.',
   'svc6.name':'Maintenance & Deployment','svc6.desc':'Server administration on Linux/IIS, debugging, and ongoing support for production systems.',
@@ -536,10 +598,22 @@ const T={
   'footer':'Mohammed Barghoud — Full-Stack Developer · Aleppo, Syria · 2026',
  },
  ar:{
+  'status.pre':'قبل الإطلاق',
+  'p0.cat':'تجارة إلكترونية / سيارات · مؤسس',
+  'p0.desc':'منصة تجارة إلكترونية ثنائية اللغة (عربي/إنجليزي) لقطع غيار السيارات في السوق السوري، بنيتها بالكامل كمؤسس. واجهة Laravel 11 برمجية واحدة تخدم متجر Nuxt 3 بعرض من الخادم، ولوحة تحكم Vue 3، وتطبيق Flutter. محرك توافق المركبات (47 ماركة · 198 موديلاً · 266 نوعاً) يجيب عن سؤال «هل تناسب سيارتي؟»، إلى جانب بحث برقم القطعة على 4 مستويات، وتسجيل برمز OTP، وصلاحيات OAuth2، وتتبع الطلبات، ومساعد دعم مع تحويل إلى واتساب.',
+  'p0.s1':'نقطة API',
+  'p0.s2':'اختبار آلي',
+  'p0.s3':'واجهات على API واحد',
+  'p0.s4':'طلبات الصفحة الرئيسية',
+  'exp2.role':'مؤسس ومطوّر برمجيات متكامل',
+  'exp2.period':'2026 — الآن',
+  'exp2.company':'Autoduc — منصة تجارة إلكترونية لقطع غيار السيارات، حلب، سوريا (قبل الإطلاق)',
+  'exp2.desc':'صمّمت وبنيت المنصة كاملة بمفردي: واجهة Laravel 11 REST API (أكثر من 40 نقطة، OAuth2 بصلاحيات Passport، تسجيل برمز OTP، دمج سلة الزائر عند تسجيل الدخول، تسعير التوصيل حسب المدينة، الدفع عند الاستلام، وتتبع الطلب على 4 مراحل) تخدم واجهات Nuxt 3 وVue 3 وFlutter. قدت تدقيقاً أمنياً شاملاً (تصعيد الصلاحيات، Mass Assignment، CSRF، IDOR، تحديد معدل الطلبات، وإلغاء التوكنات) مدعوماً بـ 665 اختبار PHPUnit. أعدت بناء تطبيق Flutter على Clean Architecture مع BLoC/Cubit (17 وحدة و675 اختبار Unit وWidget)، وخفّضت طلبات الصفحة الرئيسية بنسبة 75%.',
+  'sk5':'الاختبار والأمان',
   'sb.role':'مطوّر برمجيات متكامل','sb.social':'تواصل اجتماعي',
   'nav.home':'الرئيسية','nav.projects':'المشاريع','nav.experience':'الخبرات','nav.services':'الخدمات','nav.skills':'المهارات','nav.contact':'تواصل',
   'hero.greet':'مرحباً! أنا محمد برغود','hero.role':'مطوّر برمجيات متكامل','hero.loc':'سوريا',
-  'hero.bio':'أنا مطوّر برمجيات متكامل بخبرة تزيد على 3 سنوات في بناء تطبيقات ويب وجوال بجودة إنتاجية عالية باستخدام Laravel وFlutter. ساهمت في تطوير منصات طبية مؤسسية لمركز الملك فيصل التخصصي في السعودية، وتخرجت من جامعة حلب بتقدير 95/100. أركّز على البنية النظيفة وتصميم الـ APIs المتين والبرمجيات التي تعمل بكفاءة تحت الضغط.',
+  'hero.bio':'أنا مطوّر برمجيات متكامل بخبرة تزيد على 3 سنوات في بناء تطبيقات ويب وجوال للإنتاج باستخدام Laravel وFlutter وVue/Nuxt. أنا مؤسس Autoduc، منصة ثنائية اللغة لقطع غيار السيارات تخدم فيها واجهة Laravel برمجية واحدة تطبيقات Nuxt وVue وFlutter، مدعومة بأكثر من 1,300 اختبار آلي. ساهمت أيضاً في تطوير منصات تدريبية طبية مؤسسية لمركز الملك فيصل التخصصي في السعودية، وتخرجت من جامعة حلب بمشروع تقديره 95/100. أركّز على البنية النظيفة وتصميم APIs آمنة وبرمجيات مختبرة جيداً.',
   'hero.cta1':'استعرض أعمالي','hero.cta2':'تواصل معي',
   'proj.title':'أبرز المشاريع','proj.sub':'بعض أعمالي الحديثة التي أفخر بها',
   'status.live3':'3 منصات حية','status.grad':'🏆 95/100','status.dev':'قيد التطوير','status.fin':'منجز',
@@ -553,8 +627,8 @@ const T={
   'exp.desc':'ساهمت في تطوير ثلاث منصات تدريبية مؤسسية (JAAP وETP وSAAP) عبر كامل المنظومة. بنيت وحدات Laravel وREST APIs مؤمّنة بـ Sanctum، دمجت بوابة Moyasar، وطوّرت تطبيقات Flutter بإدارة الحالة Bloc. نفّذت التعريب الكامل RTL، العرض البانورامي 360°، إدارة خوادم Linux/IIS، واختبار شامل للـ APIs.',
   'svc.title':'الخدمات','svc.sub':'كيف يمكنني مساعدة فريقك أو منتجك',
   'svc1.name':'تطوير الواجهة الخلفية','svc1.desc':'تطبيقات Laravel قوية وقابلة للتوسّع ببنية نظيفة وتصميم قواعد بيانات محكم.',
-  'svc2.name':'تصميم REST API','svc2.desc':'واجهات برمجية نظيفة وموثّقة وآمنة باستخدام Laravel Sanctum للجوال والويب.',
-  'svc3.name':'تطبيقات Flutter','svc3.desc':'تطبيقات جوال متعددة المنصات بإدارة حالة Bloc ودعم RTL وأداء سلس.',
+  'svc2.name':'تصميم REST API','svc2.desc':'واجهات برمجية نظيفة وموثّقة وآمنة باستخدام Laravel Sanctum وPassport (صلاحيات OAuth2) للجوال والويب.',
+  'svc3.name':'تطبيقات Flutter','svc3.desc':'تطبيقات جوال متعددة المنصات مبنية على Clean Architecture مع BLoC/Cubit، بدعم RTL واختبارات Unit وWidget.',
   'svc4.name':'هندسة قواعد البيانات','svc4.desc':'تصميم مخططات فعّال، تحسين الاستعلامات، وسلامة البيانات بـ MySQL وEloquent.',
   'svc5.name':'الميزات الفورية','svc5.desc':'دردشة مباشرة وإشعارات وتحديثات فورية باستخدام Laravel Reverb وWebSockets.',
   'svc6.name':'الصيانة والنشر','svc6.desc':'إدارة خوادم Linux/IIS، تصحيح الأخطاء، ودعم مستمر لأنظمة الإنتاج.',
